@@ -6,12 +6,14 @@
 
 ![Train a robot arm to follow a target. Reacher, ddpg, evaluation.](docs/workflow.svg)
 
-Use uv and Python 3.14 for the local agent checks. The archived Unity environment and pretrained weights need the original setup below.
+Use uv and Python 3.14 for the local agent checks. The local tests run without Unity.
 
 ```sh
 make setup
 make test
 ```
+
+The lockfile temporarily pins Pillow to an [upstream fix](https://github.com/python-pillow/Pillow/commit/f1d7ae17507a9131ee5f7599dd045a6ef4d40e08). Building it from source requires Git, a C compiler and the libjpeg and zlib development headers.
 
 ### Introduction
 
@@ -71,41 +73,10 @@ Then, place the file in the `p2_continuous-control/` folder in the DRLND GitHub 
 
 (_For AWS_) If you'd like to train the agent on AWS (and have not [enabled a virtual screen](https://github.com/Unity-Technologies/ml-agents/blob/master/docs/Training-on-Amazon-Web-Service.md)), then please use [this link](https://s3-us-west-1.amazonaws.com/udacity-drlnd/P2/Crawler/Crawler_Linux_NoVis.zip) to obtain the "headless" version of the environment.  You will **not** be able to watch the agent without enabling a virtual screen, but you will be able to train the agent.  (_To watch the agent, you should follow the instructions to [enable a virtual screen](https://github.com/Unity-Technologies/ml-agents/blob/master/docs/Training-on-Amazon-Web-Service.md), and then download the environment for the **Linux** operating system above._)
 
-### Dependencies
+### Unity and archived dependencies
 
-To set up your python environment to run the code in this repository, follow the instructions below.
+The notebook needs the Unity executable and a compatible `unityagents` 0.4 client. Set the executable path in the notebook before starting a session. The agent checks run offline. The optional Udacity keep-alive only runs when you supply `UDACITY_KEEP_ALIVE_TOKEN` in a hosted workspace.
 
-1. Create (and activate) a new environment with Python 3.6.
+The bundled checkpoints predate the PyTorch zip format. The restricted weights-only loader rejects them. Train and save a new checkpoint before running the evaluation cells with the current environment.
 
-	- __Linux__ or __Mac__: 
-	```bash
-	conda create --name drlnd python=3.6
-	source activate drlnd
-	```
-	- __Windows__: 
-	```bash
-	conda create --name drlnd python=3.6 
-	activate drlnd
-	```
-	
-2. Follow the instructions in [this repository](https://github.com/openai/gym) to perform a minimal install of OpenAI gym.  
-	- Next, install the **classic control** environment group by following the instructions [here](https://github.com/openai/gym#classic-control).
-	- Then, install the **box2d** environment group by following the instructions [here](https://github.com/openai/gym#box2d).
-	
-3. Clone the repository (if you haven't already!), and navigate to the `python/` folder.  Then, install several dependencies.
-
-```bash
-git clone https://github.com/udacity/deep-reinforcement-learning.git
-cd deep-reinforcement-learning/python
-pip install .
-```
-
-4. Create an [IPython kernel](http://ipython.readthedocs.io/en/stable/install/kernel_install.html) for the `drlnd` environment.  
-
-```bash
-python -m ipykernel install --user --name drlnd --display-name "drlnd"
-```
-
-5. Before running code in a notebook, change the kernel to match the `drlnd` environment by using the drop-down `Kernel` menu. 
-
-6. After activating drlnd env run `source ./install.sh` for synchronizing with my env.
+The [original instructions](https://github.com/slavadubrov/Udacity_Continuous_Control/blob/2c6c3c9c51ed940705c2af3e804386152cf0ebfb/README.md) and [pinned packages](https://github.com/slavadubrov/Udacity_Continuous_Control/blob/2c6c3c9c51ed940705c2af3e804386152cf0ebfb/requirements.txt) describe the archived Python 3.6 environment. Those packages are obsolete. Use the linked revision in an isolated environment if you need to inspect that version. The current `requirements.txt` comes from `uv.lock`.
