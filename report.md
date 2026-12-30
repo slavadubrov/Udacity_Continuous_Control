@@ -24,7 +24,7 @@ The learning algorithm used is [DDPG](https://arxiv.org/abs/1509.02971) as imple
 
 ### Parameters used in agent:
 
-- replay buffer size: 2e-5
+- replay buffer size: 2e5
 - minibatch size: 128
 - discount factor: 0.99
 - tau (the coefficient of soft update of target parameters): 1e-3
